@@ -6,11 +6,15 @@ updates:
       interval: "weekly"
     target-branch: "main"
     ignore:
-      # der is version-locked to cms/x509-cert (both 0.2 -> der 0.7). A bump to
-      # der 0.8 can only land once cms/x509-cert ship der 0.8 on stable, so
-      # ignore it here to avoid uncompilable PRs. For 0.x crates Dependabot
-      # treats 0.7 -> 0.8 as a *minor* update, so both types must be ignored.
+      # der and x509-cert are version-locked to cms (cms 0.2 -> x509-cert 0.2
+      # -> der 0.7). x509-cert 0.3 needs der 0.8, so both can only move once
+      # cms ships a stable release on der 0.8. Bump all three together then,
+      # and ignore them here to avoid uncompilable PRs. For 0.x crates
+      # Dependabot treats 0.7 -> 0.8 as a *minor* update, so both types must
+      # be ignored.
       - dependency-name: "der"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "x509-cert"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
   - package-ecosystem: "github-actions"
     directory: "/"
